@@ -1,0 +1,53 @@
+services:
+  sts:
+    image: ghcr.io/gitlogos/sts-docker:latest
+    container_name: speech-to-speech
+    restart: unless-stopped
+    command:
+      - serve
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8765"
+      - --stt
+      - openai
+      - --openai_stt_base_url
+      - http://192.168.8.236:11242/v1
+      - --openai_stt_model
+      - whisper-1
+      - --openai_stt_language
+      - it
+      - --llm_backend
+      - chat-completions
+      - --responses_api_base_url
+      - http://192.168.8.236:11434/v1
+      - --responses_api_api_key
+      - ""
+      - --model_name
+      - your-llm-model
+      - --responses_api_stream
+      - --tts
+      - openai
+      - --openai_tts_base_url
+      - http://192.168.8.236:11343/v1
+      - --openai_tts_model
+      - zonos3
+      - --openai_tts_voice
+      - italian2
+      - --openai_tts_voice_override
+      - italian2
+      - --openai_tts_response_format
+      - wav
+      - --openai_tts_language
+      - it
+      - --init_chat_role
+      - system
+      - --init_chat_prompt
+      - "Sei un assistente vocale utile e conciso. Rispondi in italiano."
+    ports:
+      - "8765:8765/tcp"
+    volumes:
+      - sts_cache:/root/.cache
+
+volumes:
+  sts_cache:
