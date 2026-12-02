@@ -21,9 +21,9 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && \
     pip install torch --index-url https://download.pytorch.org/whl/cpu && \
     pip install -r requirements.txt && \
-    pip install --no-deps "speech-to-speech>=1.1.0" && \
+    pip install --no-deps https://github.com/huggingface/speech-to-speech/archive/refs/heads/main.tar.gz && \
     python -c "import nltk; nltk.download('punkt_tab'); nltk.download('averaged_perceptron_tagger_eng')" && \
-    python -c "import speech_to_speech.cli, speech_to_speech.s2s_pipeline" && \
+    python -c "import speech_to_speech.cli, speech_to_speech.s2s_pipeline, speech_to_speech.api.openai_realtime.server, speech_to_speech.STT.openai_compatible_handler, speech_to_speech.LLM.chat_completions_language_model, speech_to_speech.TTS.openai_compatible_handler, speech_to_speech.VAD.smart_turn" && \
     speech-to-speech --help >/dev/null
 
 EXPOSE 8765
